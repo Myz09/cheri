@@ -290,7 +290,7 @@
             grid-template-columns: repeat(3, 1fr);
             grid-template-rows: auto auto;
             gap: 10px;
-            width: 80%;
+            width: min(1000px, calc(100% - 40px));
             margin: 40px 0 20px 0;
         }
 
@@ -310,17 +310,64 @@
         .card {
             background: white;
             border: 1px solid rgba(180, 150, 220, 0.45);
+            border-radius: 0 0 12px 12px;
             text-align: center;
-            padding: 20px;
+            padding: 24px 16px;
             font-size: 1.5em;
             color: var(--sage-green);
             box-shadow: 0 2px 6px rgba(180, 150, 220, 0.12);
         }
 
+        .card > div:first-child {
+            font-size: clamp(1.35rem, 3vw, 2rem);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
         .label {
-            font-size: 1em;
+            font-size: 0.72em;
             color: #555;
             margin-top: 10px;
+        }
+
+        .community-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            width: min(1100px, calc(100% - 40px));
+            margin: 12px auto 40px;
+        }
+
+        .community-stat {
+            min-width: 0;
+            padding: 22px 16px;
+            border: 1px solid rgba(180, 150, 220, 0.4);
+            border-radius: 14px;
+            background: rgba(180, 150, 220, 0.12);
+            box-shadow: 0 4px 12px rgba(91, 63, 138, 0.07);
+            text-align: center;
+        }
+
+        .community-stat strong {
+            display: block;
+            color: var(--sage-green);
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            line-height: 1.2;
+        }
+
+        .community-stat span {
+            display: block;
+            margin-top: 8px;
+            color: var(--sage-green);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .community-stats-heading {
+            margin: 28px 20px 8px;
+            color: var(--yellow-text);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            text-align: center;
         }
 
         .impact {
@@ -333,10 +380,45 @@
             font-family: 'DM Sans', Arial, sans-serif;
         }
 
+        @media (max-width: 900px) {
+            .community-stats {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
         @media (max-width: 570px) {
             .stats-grid {
                 display: flex;
                 flex-direction: column;
+            }
+
+            .main-stat {
+                font-size: 1.4em;
+                border-radius: 12px 12px 0 0;
+            }
+
+            .card {
+                border-radius: 10px;
+            }
+
+            .community-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+                width: calc(100% - 32px);
+            }
+
+            .community-stat {
+                padding: 18px 10px;
+            }
+
+            .community-stat span {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .community-stats {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -440,18 +522,34 @@
                 Total Accounts Reached: <span id="total" data-target="54656">0</span>
             </div>
             <div class="card">
-                <div id="follows" data-target="9346">0</div>
-                <div class="label">Number of Followers </div>
+                <div>Almost 10,000</div>
+                <div class="label">Instagram Followers</div>
             </div>
             <div class="card">
                 <div id="views" data-target="205768">0</div>
-                <div class="label">Total Views </div>
+                <div class="label">Total Views</div>
             </div>
             <div class="card">
-                <div id="team" data-target="104">0</div>
-                <div class="label">Total Team Members </div>
+                <div id="team" data-target="101">0</div>
+                <div class="label">Total Team Members</div>
             </div>
         </div>
+
+        <h3 class="community-stats-heading" id="community-stats-heading">Our Community & Programs</h3>
+        <section class="community-stats" aria-labelledby="community-stats-heading">
+            <div class="community-stat"><strong>20+</strong><span>Countries impacted</span></div>
+            <div class="community-stat"><strong>162</strong><span>Hackathon participants across 30 teams</span></div>
+            <div class="community-stat"><strong>600+</strong><span>Team applications received</span></div>
+            <div class="community-stat"><strong>11</strong><span>Executive team members</span></div>
+            <div class="community-stat"><strong>90</strong><span>General team members</span></div>
+            <div class="community-stat"><strong>23</strong><span>Tutors</span></div>
+            <div class="community-stat"><strong>44</strong><span>Content creators</span></div>
+            <div class="community-stat"><strong>14</strong><span>Outreach team members</span></div>
+            <div class="community-stat"><strong>8</strong><span>Graphic designers</span></div>
+            <div class="community-stat"><strong>28</strong><span>Mentors</span></div>
+            <div class="community-stat"><strong>64</strong><span>Mentees</span></div>
+            <div class="community-stat"><strong>26</strong><span>Entries in the August 2026 essay competition with Shewireswords</span></div>
+        </section>
 
         <div class="mission-divider"></div>
 
@@ -754,7 +852,6 @@
 
             document.addEventListener('DOMContentLoaded', function () {
                 animateCount('total', 1800);
-                animateCount('follows', 1400);
                 animateCount('views', 2000);
                 animateCount('team', 1200);
             });
